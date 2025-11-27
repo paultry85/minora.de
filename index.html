@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mein Minecraft Server</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0e0e0e;
+      color: white;
+    }
+
+    header {
+      background: url('https://wallpapercave.com/wp/wp6605721.jpg') center/cover;
+      height: 70vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-shadow: 2px 2px 10px black;
+    }
+
+    header h1 {
+      font-size: 4rem;
+      margin: 0;
+    }
+
+    header p {
+      font-size: 1.5rem;
+    }
+
+    section {
+      max-width: 950px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+
+    .card {
+      background: #1a1a1a;
+      padding: 20px;
+      margin-bottom: 25px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.4);
+    }
+
+    .btn {
+      display: inline-block;
+      background: #ffb400;
+      color: black;
+      padding: 12px 25px;
+      font-size: 1.1rem;
+      border-radius: 10px;
+      text-decoration: none;
+      margin-top: 12px;
+      font-weight: bold;
+    }
+
+    .btn:hover {
+      background: #ffcf4d;
+    }
+
+    .ip {
+      color: #4caf50;
+      font-size: 1.4rem;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>IslandCraft</h1>
+  <p>Dein Minecraft Abenteuer beginnt hier!</p>
+</header>
+
+<section>
+
+  <div class="card">
+    <h2>Minecraft Server</h2>
+    <p class="ip">45.92.217.252:3050</p>
+    <p><b>Spieler online:</b> <span id="mcOnline">lädt...</span></p>
+    <a class="btn" href="minecraft://45.92.217.252:3050">Jetzt beitreten</a>
+  </div>
+
+  <div class="card">
+    <h2>Discord</h2>
+    <p><b>Mitglieder:</b> <span id="discordCount">wird hinzugefügt</span></p>
+    <a class="btn" href="https://discord.gg/dKBwZ4rwfz" target="_blank">Discord beitreten</a>
+  </div>
+
+  <div class="card">
+    <h2>Über den Server</h2>
+    <p>Survival • Community • Economy • Events</p>
+    <p>Ein einzigartiger Server mit freundlicher Community und spannenden Events.</p>
+  </div>
+
+</section>
+
+<script>
+// 🔥 Minecraft API – funktioniert SOFORT
+fetch("https://api.mcstatus.io/v2/status/java/45.92.217.252:3050")
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById("mcOnline").innerText =
+      data.players.online + " / " + data.players.max;
+  })
+  .catch(() => {
+    document.getElementById("mcOnline").innerText = "Offline oder nicht erreichbar";
+  });
+
+// Discord nur Platzhalter – LIVE geht nur mit Bot
+document.getElementById("discordCount").innerText = "wird später live angezeigt";
+</script>
+
+</body>
+</html>
